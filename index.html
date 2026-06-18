@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>AI Auto Sorting Recycle Bin</title>
+<style>
+:root{
+  --green:#0b7d3b;
+  --bright:#18b85c;
+  --dark:#063f22;
+  --mint:#e8fff0;
+  --light:#f6fff8;
+  --text:#111;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:linear-gradient(180deg,#f6fff8,#e8fff0);
+  color:var(--text);
+}
+nav{
+  position:sticky;
+  top:0;
+  z-index:99;
+  background:var(--green);
+  padding:10px;
+  text-align:center;
+  box-shadow:0 4px 12px rgba(0,0,0,.18);
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  margin:0 8px;
+  font-weight:bold;
+  padding:8px 12px;
+  border-radius:20px;
+  display:inline-block;
+}
+nav a:hover{background:var(--bright)}
+.slide{
+  padding:28px 7%;
+}
+.hero{
+  padding-top:45px;
+  background:linear-gradient(135deg,#0b7d3b,#18b85c);
+}
+.card{
+  max-width:1150px;
+  margin:auto;
+  background:white;
+  border-radius:24px;
+  padding:28px 34px;
+  box-shadow:0 10px 25px rgba(11,125,59,.18);
+  border:3px solid var(--bright);
+}
+.hero .card{
+  text-align:center;
+  padding:36px;
+}
+h1{
+  color:var(--dark);
+  font-size:54px;
+  margin:0 0 12px;
+  line-height:1.05;
+}
+h2{
+  color:var(--green);
+  font-size:34px;
+  margin:0 0 14px;
+}
+h3{
+  color:var(--dark);
+  font-size:22px;
+  margin:0 0 6px;
+}
+p,li{
+  font-size:18px;
+  line-height:1.45;
+}
+.hero p{
+  font-size:22px;
+  font-weight:600;
+  color:#111;
+  margin:8px 0;
+}
+.badge{
+  display:inline-block;
+  background:#fff2a8;
+  color:var(--dark);
+  font-weight:bold;
+  padding:8px 16px;
+  border-radius:20px;
+  margin-bottom:14px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:14px;
+}
+.box{
+  background:var(--mint);
+  border-left:7px solid var(--bright);
+  border-radius:16px;
+  padding:16px;
+}
+.box p,.box li{
+  margin-top:4px;
+  margin-bottom:4px;
+}
+ul{
+  margin-top:6px;
+  padding-left:24px;
+}
+.btn{
+  display:inline-block;
+  background:var(--bright);
+  color:white;
+  padding:14px 28px;
+  border-radius:14px;
+  text-decoration:none;
+  font-weight:bold;
+  font-size:20px;
+  margin-top:12px;
+}
+footer{
+  background:var(--dark);
+  color:white;
+  text-align:center;
+  padding:16px;
+}
+@media(max-width:700px){
+  h1{font-size:36px}
+  h2{font-size:27px}
+  p,li{font-size:16px}
+  .slide{padding:20px 4%}
+  .card{padding:22px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#system">System</a>
+  <a href="#components">Components</a>
+  <a href="#benefits">Benefits</a>
+  <a href="#feedback">Feedback</a>
+</nav>
+
+<section class="slide hero" id="home">
+  <div class="card">
+    <div class="badge">🌿 Smart Recycling Project</div>
+    <h1>AI Auto Sorting Recycle Bin</h1>
+    <p>
+      A smart recycling system that uses AI vision, sensors, Arduino control, and servo motors
+      to identify waste and sort it automatically.
+    </p>
+    <p><strong>By Khaled Alshamsi</strong></p>
+    <p><strong>Supervisor: Mohammad Asker</strong></p>
+  </div>
+</section>
+
+<section class="slide" id="system">
+  <div class="card">
+    <h2>Slide 1: How the System Works ⚙️</h2>
+    <div class="grid">
+      <div class="box">
+        <h3>1. Waste Detection</h3>
+        <p>The IR sensor detects when an item is placed inside the bin. This starts the automatic sorting sequence.</p>
+      </div>
+      <div class="box">
+        <h3>2. AI Recognition</h3>
+        <p>The HuskyLens AI camera scans the object and compares it with trained waste categories.</p>
+      </div>
+      <div class="box">
+        <h3>3. Arduino Decision</h3>
+        <p>The Arduino Uno receives the recognition result and chooses the correct compartment for the waste item.</p>
+      </div>
+      <div class="box">
+        <h3>4. Servo Sorting</h3>
+        <p>The 13kg and 25kg servo motors move the sorting mechanism and guide the item to the correct section.</p>
+      </div>
+    </div>
+    <p>
+      The system works locally without needing internet connection. This makes the project fast, reliable,
+      and suitable for real-world recycling use.
+    </p>
+  </div>
+</section>
+
+<section class="slide" id="components">
+  <div class="card">
+    <h2>Slide 2: Main Components 🧩</h2>
+    <div class="grid">
+      <div class="box">
+        <h3>Arduino Uno</h3>
+        <p>The main controller. It reads sensor data, receives AI results, and controls the motors.</p>
+      </div>
+      <div class="box">
+        <h3>HuskyLens AI Camera</h3>
+        <p>Recognizes waste objects using embedded artificial intelligence and sends the category to Arduino.</p>
+      </div>
+      <div class="box">
+        <h3>IR Sensor</h3>
+        <p>Detects the presence of waste, so the system only starts when an object is inserted.</p>
+      </div>
+      <div class="box">
+        <h3>Servo Motors</h3>
+        <p>The 13kg and 25kg servos provide movement and torque for the sorting gate mechanism.</p>
+      </div>
+      <div class="box">
+        <h3>Power System</h3>
+        <p>A 12V power supply powers the system, while a step-down converter provides safe 5V for electronics.</p>
+      </div>
+      <div class="box">
+        <h3>3D Printed Parts</h3>
+        <p>Custom parts form the internal structure, waste path, and sorting mechanism.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="benefits">
+  <div class="card">
+    <h2>Slide 3: Advantages & Future Improvements 💚</h2>
+    <div class="grid">
+      <div class="box">
+        <h3>Advantages</h3>
+        <ul>
+          <li>Automatic waste classification using AI.</li>
+          <li>Reduces manual sorting and saves time.</li>
+          <li>Works in real time without cloud processing.</li>
+          <li>No internet connection is required.</li>
+          <li>Supports recycling and environmental sustainability.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Future Improvements</h3>
+        <ul>
+          <li>Add more waste categories such as paper, plastic, metal, and cans.</li>
+          <li>Improve AI accuracy with more training examples.</li>
+          <li>Add fill-level sensors for each compartment.</li>
+          <li>Add IoT monitoring or a mobile app.</li>
+          <li>Improve the mechanical design for smoother sorting.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Project Value</h3>
+        <p>
+          This project combines electrical engineering, programming, AI, sensors, and mechanical design.
+          It shows how technology can solve practical environmental problems.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="feedback">
+  <div class="card" style="text-align:center;">
+    <h2>Final Page: Presentation Feedback 💬</h2>
+    <p>
+      Thank you for viewing my AI Auto Sorting Recycle Bin project.
+      Please complete the Google Form to give feedback about how I presented my project.
+    </p>
+    <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSd86CIBlrD7dOxHzctsLSVngPjs0R7yiafEWfe38VJ-i7-hyg/viewform?usp=publish-editor" target="_blank">Open Google Feedback Form</a>
+    <p>Feedback is saved in Google Forms and can be reviewed later.</p>
+  </div>
+</section>
+
+<footer>
+  <p><strong>By Khaled Alshamsi</strong> | Supervisor: Mohammad Asker</p>
+</footer>
+
+</body>
+</html>
